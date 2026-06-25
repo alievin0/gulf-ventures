@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yalla Dukkan — Seller app | يلا دكان</title>
+<meta name="description" content="Paste a customer DM, create an order, dispatch a vetted driver, and get paid today." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300b894'/><path d='M30 40h40l-5 30H35z' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/><path d='M38 40v-6a12 12 0 0 1 24 0v6' fill='none' stroke='white' stroke-width='6'/></svg>" />
+</head>
+<body class="app-body">
+
+<!-- ============ APP BAR ============ -->
+<header class="app-bar">
+  <div class="app-bar-inner">
+    <a class="brand" href="index.html">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.2 9.5a2 2 0 0 1-2 1.5H9.2a2 2 0 0 1-2-1.5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      </span>
+      Yalla Dukkan <span class="ar">يلا دكان</span>
+    </a>
+    <div class="spacer"></div>
+    <div class="app-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M21 11h-5a2 2 0 0 0 0 4h5v-4Z"/><path d="M3 9V7a2 2 0 0 1 2-2h11"/></svg>
+      <span><span class="lbl">Plan</span> · Yalla</span>
+    </div>
+    <button class="app-lang" id="langToggle">العربية</button>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <!-- greeting -->
+  <div style="margin-bottom:20px">
+    <h1 style="font-size:24px">Hala, Halawiyat Noor 👋</h1>
+    <p style="color:var(--ink-3);font-weight:600;margin-top:2px">Paste a customer DM and turn it into a paid order.</p>
+  </div>
+
+  <div class="app-grid">
+
+    <!-- LEFT: create order -->
+    <section>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5 5h14l3 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6Z"/></svg></div>
+          <h2>Paste a customer DM</h2>
+        </div>
+        <p class="panel-sub">Arabic or English. We’ll read the item, area, and cash value.</p>
+
+        <textarea class="dm-input" id="dmBox" placeholder="Paste the Instagram / WhatsApp message here…&#10;e.g. “Hi! Can I get the chocolate cake? Deliver to Salmiya, I’ll pay 14 KWD COD, need it today.”"></textarea>
+
+        <div class="samples" id="samples"><!-- sample chips injected by app.js --></div>
+
+        <button class="btn btn-primary btn-block btn-lg" id="createBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          Create order
+        </button>
+      </div>
+
+      <!-- order card / breakdown -->
+      <div class="panel" style="margin-top:18px">
+        <div class="panel-head">
+          <div class="ic violet"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1V2l-2 1-2-1-2 1-2-1-2 1-2-1Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <h2>Order &amp; payout</h2>
+        </div>
+        <p class="panel-sub">What the buyer pays, our fees, and exactly what lands in your wallet.</p>
+        <div id="orderArea"></div>
+      </div>
+
+      <!-- dispatch animation area -->
+      <div class="dispatch hidden" id="dispatchArea" style="margin-top:18px"></div>
+
+      <div class="demo-note">
+        <b>Demo:</b> dispatch &amp; payout are simulated. A real version wires <b>KNET / Tap</b> for COD collection and instant payout, plus a vetted freelance women-friendly driver pool.
+      </div>
+    </section>
+
+    <!-- RIGHT: today's orders -->
+    <aside>
+      <div class="today-summary">
+        <div class="lbl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M21 11h-5a2 2 0 0 0 0 4h5v-4Z"/></svg>
+          Paid to you today
+        </div>
+        <div class="amt" id="summaryAmt">0.000 <small>KWD</small></div>
+        <div class="meta">
+          <div class="m"><b id="summaryCount">0</b><span>orders</span></div>
+          <div class="m"><b id="summaryAvg">0.000</b><span>avg / order (KWD)</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h2>Today’s orders</h2>
+        </div>
+        <p class="panel-sub">Every dispatched order, newest first.</p>
+        <div class="orders-list" id="ordersList"></div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
